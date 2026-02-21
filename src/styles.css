@@ -1,0 +1,202 @@
+@import url('https://fonts.googleapis.com/css2?family=Playwrite+NZ+Basic+Guides&family=SN+Pro:ital,wght@0,200..900;1,200..900&family=Sansita:ital,wght@0,400;0,700;0,800;0,900;1,400;1,700;1,800;1,900&display=swap');
+
+:root {
+  --bg-color: rgb(207, 194, 178);
+  --main-color: rgb(243, 243, 243);
+  --primary-color: bisque;
+  --secondary-color: aquamarine;
+  --btn-color: rgba(192, 98, 98, 0.437);
+  --secondary-font-color: rgb(90, 90, 90);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'SN Pro', sans-serif;
+  background-color: var(--bg-color);
+}
+
+button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+  padding: 0.3rem 1rem;
+  transition: all 0.2s ease;
+  font-weight: 600;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  max-width: 500px;
+  height: 70vh;
+  justify-content: flex-start;
+  margin: 5rem auto;
+  background-color: var(--main-color);
+  border-radius: 0.8rem;
+  padding: 1.5rem 1.5rem 0.5rem;
+  box-shadow: 0 0 10px rgb(0 0 0 / 0.5);
+}
+
+main .control > button,
+main .card {
+  box-shadow: 0 0 5px rgb(0 0 0 / 0.5);
+}
+
+main .control {
+  display: flex;
+  justify-content: center;
+}
+
+.control button {
+  background-color: var(--secondary-color);
+  width: 350px;
+  border-radius: 8px;
+  margin: 0.2rem;
+}
+
+.todo-container {
+  margin: 0.5rem 0 1rem;
+  border-radius: 1rem;
+  height: 90%;
+  overflow-y: auto;
+}
+
+.todo-container ul {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 1rem 0.5rem 0.5rem;
+  gap: 1rem;
+}
+
+.todo-container ul .buttons {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.card {
+  cursor: default;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  height: 80px;
+  background-color: var(--primary-color);
+  padding: 0.7rem 0.8rem;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: 0 0 5px #000;
+}
+
+.buttons button {
+  width: 50px;
+  height: 80%;
+  background-color: var(--btn-color);
+  border-radius: 8px;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  margin-right: 10px;
+}
+
+.content span {
+  display: block;
+}
+
+span.title {
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+span.description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  line-height: 1.2rem;
+  max-height: 2.4rem;
+  word-break: break-word;
+  color: var(--secondary-font-color);
+}
+
+dialog {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 400px;
+  height: 300px;
+  border: none;
+  outline: none;
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 0 20px 10px rgb(0 0 0 / 0.5);
+}
+
+dialog::backdrop {
+  background-color: rgb(0 0 0 / 0.5);
+}
+
+dialog form {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+dialog input,
+dialog textarea {
+  border: 1px solid black;
+  width: 100%;
+  outline: none;
+  border-radius: 5px;
+  font-family: inherit;
+}
+
+dialog input {
+  padding: 0.5rem 0.8rem;
+}
+
+dialog textarea {
+  resize: none;
+  padding: 0.5rem;
+}
+
+dialog .options {
+  display: flex;
+  margin-top: 0.5rem;
+  width: 100%;
+  justify-content: space-evenly;
+}
+
+dialog button {
+  background-color: var(--secondary-color);
+  border-radius: 5px;
+  padding: 0.5rem 0.8rem;
+  width: 35%;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.5);
+}
+
+dialog #cancel {
+  background-color: var(--btn-color);
+}
